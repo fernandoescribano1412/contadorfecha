@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuenta regresiva</title>
+<style>
+  body {
+    background-color: black;
+    color: white;
+    font-family: "Courier New", monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  select, button {
+    font-size: 20px;
+    margin: 5px;
+    padding: 5px;
+  }
+  #contador {
+    font-size: 60px;
+    text-align: center;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Selecciona la fecha objetivo:</h2>
+
+<select id="year"></select>
+<select id="month"></select>
+<select id="day"></select>
+<button onclick="iniciarCuenta()">Iniciar</button>
+
+<div id="contador"></div>
+
+<script>
+  // Llenar desplegables
+  const yearSelect = document.getElementById("year");
+  const monthSelect = document.getElementById("month");
+  const daySelect = document.getElementById("day");
+  const today = new Date();
+  const currentYear = today.getFullYear();
+
+  for (let y = currentYear; y <= currentYear + 5; y++) {
+    let opt = document.createElement("option");
+    opt.value = y;
+    opt.text = y;
+    yearSelect.add(opt);
+  }
+  for (let m = 1; m <= 12; m++) {
+    let opt = document.createElement("option");
+    opt.value = m;
+    opt.text = m;
+    monthSelect.add(opt);
+  }
+  for (let d = 1; d <= 31; d++) {
+    let opt = document.createElement("option");
+    opt.value = d;
+    opt.text = d;
+    daySelect.add(opt);
+  }
+
+  yearSelect.value = currentYear;
+  monthSelect.value = today.getMonth() + 1;
+  daySelect.value = today.getDate();
+
+  let fechaObjetivo;
+  let intervalo;
+
+  function iniciarCuenta() {
+    const y = parseInt(yearSelect.value);
+    const m = parseInt(monthSelect.value) - 1; // JS: meses 0-11
+    const d = parseInt(daySelect.value);
+    fechaObjetivo = new Date(y, m, d);
+    clearInterval(intervalo);
+    actualizar();
+    intervalo = setInterval(actualizar, 1000);
+  }
+
+  function actualizar() {
+    const now = new Date();
+    let diff = fechaObjetivo - now;
+    if (diff < 0) diff = 0;
+
+    const diasTotales = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const semanas = Math.floor(diasTotales / 7);
+    const dias = diasTotales % 7;
+    const meses = Math.floor(diasTotales / 30);
+
+    document.getElementById("contador").innerHTML = `
+      Faltan:<br>
+      ${meses} meses<br>
+      ${semanas} semanas<br>
+      ${dias} días
+    `;
+  }
+</script>
+
+</body>
+</html>
+
